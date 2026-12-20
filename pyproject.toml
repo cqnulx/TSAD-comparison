@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsad-comparison"
+version = "0.2.0"
+description = "Compare 26 time-series anomaly detectors through a shared Python API and command line"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "cquqx"}]
+dependencies = ["numpy>=1.23", "scikit-learn>=1.2", "torch>=2.1"]
+keywords = ["time-series", "anomaly-detection", "benchmark", "multivariate"]
+
+[project.urls]
+Repository = "https://github.com/cquqx/TSAD-comparison"
+
+[project.scripts]
+tsad-compare = "tsad_benchmark.__main__:main"
+tsad-official = "tsad_benchmark.official:main"
+
+[tool.setuptools.packages.find]
+include = ["tsad_benchmark*"]
+namespaces = false
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
